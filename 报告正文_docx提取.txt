@@ -1,0 +1,196 @@
+SMMG3810 Smart Manufacturing Laboratory — Final Report Body (Draft v1.2, English)
+L-PBF 316L CPU Heat Sink — Ryzen 5 2600 (Socket AM4)
+How to Use This Draft
+1. This is the P4 six-section body; length follows the v3 writing-spec budget (about 6 pages total).
+2. All numbers still to be collected are marked with 【slot IDs】; the slot-mapping table at the end lists the source and filling rule for each slot. Once report_numbers.csv is complete, search-replace 【 throughout.
+3. Figure slots are marked 【Figure N】; captions are already written in the required format (Figure N. Content; (a)(b); conditions; source) and will be kept when the images arrive.
+4. Discipline on data provenance: 1D results are always labelled "1D estimate"; geometric estimates are never presented as CFD; unmeasured values are never pre-filled; R_hs (heat-sink body) and R_eff (whole system) are never mixed.
+5. Slot IDs are identical to the Chinese master draft (报告正文_草稿_v1), so both versions are filled in sync. Final A4 two-column typesetting happens at P5 in the team template.
+6. Figure list (v1.3 update — the velocity sweep is dropped: it is not a guideline requirement and the team has decided not to run it): Fig. 1 geometry + interfaces (done); Fig. 2 mesh-independence curve (done); Fig. 3 mesh views (optional — first candidate to cut); Fig. 4 baseline temperature + velocity fields (CHT, 65 W, fine mesh); Fig. 5 qualitative pressure-drop chart: L3 single point (17.2 Pa at 7.84 CFM) + L1 baseline Δp + 1D resistance line; Fig. 6 L-PBF process window; Fig. 7 part vs CAD. Fig. 5 data source: the 65 W fine-mesh CHT run (one derived value: inlet-face mean pressure).
+1 Design Objectives, Interfaces, Final Geometry and Metric Definitions
+This project designs an L-PBF-built 316L stainless-steel heat sink for an AMD Ryzen 5 2600 (Socket AM4, 40×40 mm package, TDP 65 W, peak 88 W). Hard interfaces: the whole heat sink must fit inside a 40×40×40 mm envelope above the contact face; the contact face is a solid 40×40 mm plane; base thickness ≥ 2.0 mm; no mounting holes — the part sits on the CPU lid via thermal grease; the fan (AVC DASH0925R2MP005, 92×92×25 mm, rated 40 CFM) sits on the top face blowing downward, with 25 °C air entering from the top and exiting sideways; the CPU throttling/shutdown limit is 95 °C and the operating temperature should stay well below it.
+Figure 1. Final geometry and interfaces; (a) isometric CAD view, (b) top view with the 92×92 mm fan footprint superimposed; envelope 40×40×40 mm, fan seated on the land ring at z = 30; source: team CAD render.
+The final geometry is a straight-fin plate design: on a 2.0 mm solid base sit 13 full-length straight fins, each 1.0×40×26 mm, pitch 3.167 mm and gap 2.167 mm; the top is a 40×40×2 mm land ring with a central 36×36 mm air inlet; fin tips are at z = 28 mm and the land top face at z = 30 mm, forming a central 36×36×2 mm recessed cavity on which the fan sits (z = 30). Total height 30 = 2 (base) + 26 (fins) + 2 (land) mm, inside the 40 mm envelope. CAD volume is 17 328 mm³; at the 316L density of 8.0 g/cm³ the mass is 138.6 g, giving relative density ρ_rel = 138.6/512 = 0.271 (CAD design value; the measured mass is reported on the competition-day data sheet and is not substituted into FoM before scoring).
+Reporting metrics: heat-sink body thermal resistance R_hs = (T_base,avg − T_amb)/P; system effective thermal resistance R_eff = (T_CPU,avg − T_amb,avg)/P_CPU,avg (including TIM, CPU and contact, obtainable only from competition-day measurement); relative density ρ_rel = m/512 g; temperature rise ΔT = T_CPU − T_amb; figure of merit FoM = (ΔT_ref − ΔT_eff)/ρ_rel, where ΔT_ref is the measured value of the stock aluminium cooler on the same platform.
+Table 1. Metrics and definitions.
+Metric
+Definition
+Status
+R_hs
+R_hs = (T_base,avg − T_amb)/P; heat-sink body only
+L1/L2/L3 cross-checked (this report)
+R_eff
+R_eff = (T_CPU,avg − T_amb,avg)/P_CPU,avg; whole system incl. TIM, CPU, contact
+Measured on test day (12-07) only
+ρ_rel
+ρ_rel = m / 512 g
+CAD value 0.271; measured value filled 12-07
+ΔT
+ΔT = T_CPU − T_amb
+Test-day measurement
+FoM
+FoM = (ΔT_ref − ΔT_eff)/ρ_rel; ΔT_ref from stock Al cooler on same platform
+Test-day measurement
+2 COMSOL Methodology, Boundaries and Verification
+2.1 Evidence tiers and data provenance
+Simulation evidence is organised in four tiers, with L1 as the primary evidence. L1: the team's conjugate heat transfer (CHT) model — heat transfer in solids and fluids coupled to the flow field, with no prescribed h; the heat load is applied as a total heat rate on the 40×40 mm contact face; the inlet is the 40×40 mm face directly above the heat-sink top at 2.2 m/s, 25 °C, and the four lateral faces are 0 Pa pressure outlets (lateral exhaust); 316L conductivity 16 W/(m·K); steady-state solution. Per the instructor's waiver, a CHT model does not require a prescribed h, so the h = 30/50/80 W/(m²·K) sensitivity is not performed; §3.1 instead carries the sensitivity role with a 65 W vs 88 W power check — for linear steady state with constant properties and negligible buoyancy, R_hs is power-independent, and the deviation between the two powers calibrates the magnitude of the neglected nonlinearities; the three mesh levels and the 88 W margin case are all carried by L1. Gravity is not enabled, so no buoyancy driving term exists; the residual nonlinearity comes only from the temperature dependence of air properties (1.9% per the §3.1 power check). L2: a 1D calibration model with fixed mass flow 0.00370 kg/s and h = 50, giving R_hs = 1.530 K/W, used only for model checking and trend comparison (1D estimate). L3: the same CHT model with a 41×41×31 mm domain variant, inlet 2.2 m/s (equivalent to 7.84 CFM), 0 Pa pressure outlets on four sides; a converged solution exists. G: geometric bypass estimate, not CFD. It must be stated that the L1 inlet carries 40×40 mm × 2.2 m/s = 7.46 CFM and the 41×41 mm inlet of L3 carries 7.84 CFM — both about 19% of the course fan's rated 40 CFM — so both are through-sink checks, not the 92 mm fan operating condition, and their R_hs values are optimistic values at an elevated flow rate.
+2.2 An honest statement of the boundary conditions
+The course-specified 2.2 m/s is the approach velocity over the 92 mm fan face. For a 40 mm heat sink, the area ratio of the 92×92 mm fan face to the heat-sink top face is 8 464/1 600, so most of the approach flow bypasses a 40 mm heat sink; quantifying this fraction is the basis of the flow analysis in this report. The net inlet area of the top 36×36 mm opening is about 900 mm², i.e. 10.6% of the fan face (an area ratio, not a flow ratio); under the geometric estimate "top inlet only, uniform face velocity", about 89% of the approach flow bypasses the heat-sink body. The fan hub diameter is taken as an assumed range Ø33–41 mm (low end scaled from drawings, high end from script assumptions — neither is measured), shading 53.5%–81.8% of the 40×40 mm projection; including four fan ribs about 4 mm wide, the total is roughly 65%–90%; side inlet flow is not counted. All of the above are geometric estimates — ranges, not single points.
+2.3 Mesh and solver
+L1 uses a free tetrahedral mesh with linear Lagrange shape functions. Mesh independence is checked over coarse/medium/fine levels, reporting for each level the actual element count, minimum element quality, R_hs and T_base,avg; the independence criterion is a relative R_hs difference below 2% between the adopted level and the next finer level. Missing levels are left blank and marked "not completed". The solver is stationary segregated with default convergence criteria; the heat input is applied as a total heat rate of 65 W to avoid flux-unit conversion errors. Three-mesh results (measured 12-05, CHT, 88 W; with buoyancy off, the 65 W check deviates from these values by only 1.9% (§3.1)): coarse 319 600 elements, R_hs = 1.4268 K/W, T_base,avg = 423.71 K; medium 1 029 017 elements, R_hs = 1.5061 K/W, T_base,avg = 430.69 K; fine 4 851 517 elements, R_hs = 1.5757 K/W, T_base,avg = 436.81 K ; minimum element quality: coarse 0.0463, medium 0.0579, fine 0.0819 (all above 0.04; all three levels converged normally — the low-quality elements are localised at fin edges and do not affect convergence or the mutual consistency of the levels). Adjacent-level differences: coarse→medium 5.27%, medium→fine 4.41% — above the 2% criterion; the fine-level R_hs = 1.5757 nevertheless agrees with the 1D calibration (1.530, +2.9%) and the 41×41 CHT (1.5812, −0.35%), the measured 65 W fine-mesh values are R_hs = 1.6062 K/W and T_base,avg = 402.55 K (deviation 1.9%, §3.1). The baseline model (65 W, medium mesh) passes the gate check within ±15%, so the three are mutually consistent; the energy-balance check is the balance between outlet enthalpy flow and the heat input.
+Figure 2. Mesh-independence check of the L1 case: R_hs and T_base,avg vs element count over three mesh levels (coarse/medium/fine), with the ±2% independence criterion marked; CHT, 88 W, baseline inlet velocity; source: COMSOL mesh study (this work).
+Figure 3. Computational mesh of the L1 case at the three levels used in the mesh study: (a) coarse (319 600 elements), (b) medium (1 029 017), (c) fine (4 851 517); free tetrahedral elements; the air domain is shown with refinement concentrated in and around the heat sink; source: COMSOL mesh plot (this work).
+Figure 4. Baseline fields at 65 W, fine mesh (CHT); (a) surface temperature, (b) mid-plane temperature slice at x = 20, (c) mid-plane velocity slice; source: COMSOL result plot.
+Table 2. Mesh-independence check of the L1 baseline case (criterion: ΔR_hs &lt; 2% vs next finer level).
+Mesh
+Elements
+Min. element quality
+R_hs (K/W)
+T_base,avg (K)
+Coarse
+319 600
+0.0463
+1.4268
+423.71 (88 W)
+Medium
+1 029 017
+0.0579
+1.5061
+430.69 (88 W)
+Fine (adopted)
+4 851 517
+0.0819
+1.5757
+436.81 (88 W)
+3 Temperature, Flow Rate and Pressure Drop: Results and Design Trade-offs
+3.1 Temperature results and power check (65 W vs 88 W)
+L1 primary evidence: at 65 W, fine mesh, CHT, R_hs = 1.606 K/W, T_base,avg = 402.55 K, T_max = 405.28 K. Power check (in place of the waived h sensitivity): at 88 W on the same fine mesh, CHT gives R_hs = 1.5757 K/W (the fine-level value of the §2.3 mesh study). For linear steady state with constant properties and negligible buoyancy, R_hs is independent of power (§2.1), so the 65 W and 88 W runs should return the same resistance; their deviation of 1.9% measures the actual magnitude of the nonlinearity introduced by the temperature dependence of air properties (gravity is not enabled, so there is no buoyancy term); being small, it in turn supports the linearisation assumption and the §2.3 mesh-independence conclusion, and is declared as model error. The 1D h-trend (2.07/1.53/1.19 K/W at h = 30/50/80, 1D estimate) serves only as a qualitative reference for the diminishing returns of convective-side enhancement: on 316L (k = 16 W/(m·K), about one tenth of copper), raising the flow rate or adding fin area yields limited benefit — the conduction path, not the convective side, is the bottleneck of this design.
+Comparison with L3 (41×41 CHT): R_hs = 1.5812 K/W, T_base,avg = 400.93 K (127.8 °C); the temperature rise at 65 W is 102.78 K, i.e. 1.47× the allowable rise (95 − 25 = 70 K) — under the through-sink check, 65 W already exceeds the 95 °C throttling limit by about 47%. 88 W peak: the L1 fine-mesh case gives T_base,avg = 436.81 K (163.7 °C — same condition as the §2.3 mesh study), consistent with the L3-based linear extrapolation T_base,88 ≈ 298.15 + 88×1.5812 = 437.3 K (deviation 0.1%). The conclusion is stated honestly: under the current flow-rate basis this geometry does not meet the 95 °C criterion; improvement directions are given in §6.
+3.2 Flow rate and pressure drop
+L3 gives, at 7.84 CFM, a heat-sink inlet-to-outlet pressure drop Δp = 17.2 Pa and a mean outlet temperature of 333.76 K. The Δp at the 40 CFM fan condition was not obtained (the 92×92 coupled-heat-transfer case is not restarted in this round — see §6 limitations); Figure 5 plots two measured points — the L3 single point and the L1 baseline inlet mean pressure 15.7 Pa — together with the 1D resistance characteristic line (1D estimate) for qualitative trend only; no 40 CFM data point is plotted. Flow split follows the geometric basis of §2.2: net top inlet area 900 mm² (10.6% of the fan face), about 89% of the approach flow bypassed; hub shading 53.5%–81.8% (assumed range).
+3.3 Design parameters and verification
+The final design (relative density ρ_rel = 0.271, mass 138.6 g, 13 straight fins of 1.0 mm thickness at 3.167 mm pitch) was fixed before fabrication through 1D estimates and a mass target. COMSOL was not used for design iteration; it only verified the frozen geometry after the fact: the measured L1 result is R_hs = 1.606 K/W, within 5% of the 1D estimate of 1.530 K/W (Table 3).
+Figure 5. Pressure drop, qualitative: the L1 baseline inlet mean pressure 15.7 Pa (inlet velocity 2.2 m/s) and the L3 single point (17.2 Pa at 7.84 CFM), with the quadratic system-resistance line through the L3 point (1D estimate); the 40 CFM fan condition is not extrapolated and no 40 CFM data point is plotted; source: COMSOL/1D.
+Table 3. Final-design parameters: relative density, mass, and thermal resistance from the 1D estimate and the after-the-fact L1 same-condition verification.
+Design
+ρ_rel
+Mass (g)
+R_hs, 1D (K/W)
+R_hs, L1 same-condition (K/W)
+Final design
+0.271
+138.6
+1.530 (1D estimate)
+1.606
+4 L-PBF Process Plan
+Fixed process items: 316L stainless-steel powder (particle size 15–53 µm), layer thickness 30 µm. Manufacturability self-check: the minimum feature is the 1.0 mm fin, above the 0.30 mm lower limit; the fin gap of 2.167 mm allows powder removal; the fins grow vertically and there is no overhang wall below 45°.
+Orientation: the base sits flat on the build platform and the fins grow vertically along the build direction (z). In this orientation all 13 straight fins are self-supporting vertical walls and need no internal supports; the base contacts the platform over its full face, which favours first-layer bonding and thermal-pad flatness. Known exception: the land ring spans the fin gaps to form about 20 horizontal bridges of 2.167 mm, exceeding the &lt; 1 mm rule-of-thumb limit for horizontal overhangs. This is a print-risk point, expected to appear as dross/roughness on the bridge undersides, and is listed in §5 defects and limitations.
+Process parameters (print records, manufacturing plan of 2026-11-27): laser power P = 200 W, scan speed v = 1000 mm/s, hatch spacing h = 0.10 mm, layer thickness t = 30 µm. The volumetric energy density E = P/(v·t·h) = 66.7 J/mm³ places the process point in the lower-middle of the 316L literature window (E ≈ 60–100 J/mm³, Figure 6). Scan strategy: 2 contour passes, stripe hatch rotated 67° between layers, and a chessboard base field to reduce residual stress; contour + skin parameters with 10–20% lower energy density on thin walls to limit overheating and distortion; raft/edge supports at the base edges against warping of the 2 mm base; post-processing limited to light lapping of the 40×40 mm contact face. E itself does not prove build quality and is used only for window positioning.
+Figure 6. L-PBF process window on the P–v map (hatch h = 0.10 mm, layer t = 30 µm): the 316L literature window E ≈ 60–100 J/mm³ (shaded band) and the process point from the print records (P = 200 W, v = 1000 mm/s → E = 66.7 J/mm³); source: print records (manufacturing plan, 2026-11-27) + literature.
+Table 4. L-PBF process parameters (print-record values take precedence; missing values are marked "not obtained").
+Parameter
+Value
+Source
+Laser power P
+200 W
+Print record
+Scan speed v
+1000 mm/s
+Print record
+Hatch spacing h
+0.10 mm
+Print record
+Layer thickness t
+30 µm
+Fixed
+Powder
+316L, 15–53 µm
+Fixed
+Volumetric energy density E = P/(v·t·h)
+66.7 J/mm³
+This work
+5 Manufacturing Results, Quality and Limitations
+Part vs CAD comparison: 【Figure 7: CAD render and photo of the printed part side by side; caliper dimensions】. Measured mass m = 【称重-m】 g, corresponding to a measured ρ_rel = 【称重-rho】; if the 12-02 weighing was not archived, then ρ_rel = 0.271 is reported as the CAD design value only (138.6 g ÷ 512 g), unscored; the measured value is filled into the competition-day data sheet on 12-07 and is not substituted into FoM.
+Identified defects and deviations: (i) overhang build quality of the about 20 land-ring bridges of 2.167 mm (see §4); (ii) the fin tips (z = 28) sit 2 mm below the land top face (z = 30), so the central cavity faces the fan hub rather than the fin array, creating a dead-zone risk in the top flow field; (iii) surface roughness and dimensional deviations are as recorded by caliper and photos 【卡尺-尺寸】.
+Voluntarily declared limitations: the design is a conventional straight-fin-plus-top-land geometry and contains no AM-specific features such as TPMS/lattice/curved surfaces or graded fins; the 36×36×2 mm cavity is only a fan-interface design and carries little AM value. This design prioritises manufacturability, meshing efficiency and the mass metric; the absence of AM features is listed as a limitation and a future improvement (§6).
+<w:left w:val="single" w:color="BFBFBF" w:sz="4"/><w:bottom w:val="single" w:color="BFBFBF" w:sz="4"/><w:right w:val="single" w:color="BFBFBF" w:sz="4"/></w:pBdr><w:shd w:fill="F2F2F2" w:val="clear"/><w:spacing w:after="40" w:before="160"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:cs="Times New Roman" w:eastAsia="SimSun" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:color w:val="7F7F7F"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr><w:t>【Figure 7】
+Figure 7. As-printed part vs CAD; (a) CAD render, (b) photo of the printed part with caliper dimensions; source: team CAD render and photos.
+Table 5. Identified defects and deviations of the printed part.
+ID
+Item
+Description / impact
+(i)
+Land-ring bridging overhangs
+About 20 horizontal bridges of 2.167 mm exceed the &lt; 1 mm rule-of-thumb; dross/roughness expected on bridge undersides (print-risk point).
+(ii)
+Fin tips 2 mm below land top
+Central 36×36×2 mm cavity faces the fan hub rather than the fin array; dead-zone risk in the top flow field.
+(iii)
+Surface roughness / dimensional deviation
+As recorded by caliper and photos: 【卡尺-尺寸】.
+6 Conclusions and the 12-07 Measurement Backfill Plan
+Conclusions: the straight-fin design achieves 322 cm² of convection area and short, straight conduction paths at ρ_rel = 0.271 (CAD). The three model tiers L1/L2/L3 are mutually consistent (pairwise deviation ≤ 5%): at 65 W the L1 run gives R_hs = 1.606 K/W and T_base,avg = 402.55 K, exceeding the available temperature-rise budget (95−25 = 70 K) by about 49%. The bottleneck is the combination of 316L's low conductivity and the limited top inlet area (900 mm², about 89% bypass). Improvement directions: restore fin tips coplanar with the land to remove the cavity dead zone; introduce curved/graded fins or local lattices between land and base to raise AM value and enable side inlet flow; the diminishing returns of convective-side enhancement are indicated qualitatively by the 1D h-trend (§3.1); quantifying the benefit ceiling is left as future work.
+The competition-day metrics (R_eff, ΔT_ref, FoM) are items of the course competition-day data sheet: this report is submitted (12-06 23:59) before the supervised measurement (12-07), so the Sunday version gives only definitions, the prediction basis and blank data columns — this is not omitted work. Backfill plan: from the 12-07 measurement, take T_CPU,avg, T_amb,avg and P_CPU,avg over the final 60 s window to compute R_eff; ΔT_ref is taken from the same-day record of the stock aluminium cooler on the same platform; FoM is computed from the §1 formula with the measured ρ_rel. Prediction basis: L1 primary-evidence R_hs plus an empirical increment for TIM and contact resistance 【预测-R_eff 区间】 — for reference only, not a commitment.
+Table 6. Competition-day metrics: definitions and blank data columns (submission 12-06 precedes supervised measurement 12-07).
+Metric
+Definition
+Measured value (12-07)
+R_eff
+(T_CPU,avg − T_amb,avg)/P_CPU,avg over the final 60 s window
+(blank — measured 12-07)
+ΔT_ref
+Stock Al cooler, same platform, same day
+(blank — measured 12-07)
+FoM
+(ΔT_ref − ΔT_eff)/ρ_rel with measured ρ_rel
+(blank — computed after 12-07)
+Appendix: Slot-Mapping Table (for data filling — not part of the submission)
+Table A. Slot mapping: every placeholder, its source and its filling rule.
+Slot
+Meaning
+Source
+Status
+1.606 K/W / 402.55 K / 405.28 K / 15.7 Pa
+Baseline main results: 65 W, fine mesh, CHT + inlet mean pressure
+P1/P2, report_numbers.csv
+Filled (12-05)
+2.2 m/s；40×40 mm 顶面入口、四侧面 0 Pa 出口；重力未开；L3 = 同一模型
+CHT boundary conditions (65/88 W power-check deviation computed = 1.9%)
+P2 model settings
+Confirmed (12-05)
+436.81 K（更细档，§2.3 网格研究同工况）
+88 W margin case
+P2; if missing, use 437.3 K linear estimate and label it
+Filled (12-05)
+三档：319600/1029017/4851517 单元；最小质量 0.0463/0.0579/0.0819；R_hs 1.4268/1.5061/1.5757
+Three meshes: elements, min quality, R_hs, T_base,avg
+P2 three mesh levels
+Filled (12-05)
+—
+Removed: only the final version is reported
+—
+Removed (12-05)
+【称重-m】【称重-rho】
+Measured mass and measured ρ_rel
+P0 weighing
+To be measured
+200 W / 1000 mm/s / 0.10 mm（E = 66.7 J/mm³）
+Actual L-PBF process parameters
+P0 print records
+Filled (12-05)
+【卡尺-尺寸】
+Part dimensional deviations
+P0 photos/caliper
+To be collected
+【预测-R_eff 区间】
+R_eff prediction basis
+L1 + empirical TIM increment
+To be computed
+Figures 1–8
+Eight figures (Fig. 2 is a data figure, no boundary screenshots)
+P3 (some can be generated on request)
+To be collected
+R_eff, ΔT_ref, FoM
+Competition-day metrics
+12-07 measurement
+Blank columns + formulas

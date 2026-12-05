@@ -1,0 +1,195 @@
+
+=== Slide 1 ===
+[Kicker] (0.55, 0.50, 6.00 x 0.26 in) 12 pt: FINAL PROJECT ROADSHOW
+[Title] (0.55, 0.86, 6.45 x 1.32 in) 36 pt: A 316L heat sink | for a 65 W CPU
+[P1_Sub] (0.55, 2.28, 6.30 x 0.95 in) 18 pt: Printed by laser powder bed fusion: the design, the CFD check, the build and the test plan of a 13-fin plate-fin sink.
+[PIC P1_Brief] (0.73, 3.52, 4.10 x 3.38 in)
+[P1_CapBrief] (5.22, 5.42, 2.10 x 1.50 in) 15 pt: The brief (course guide Fig. 3): a fan on top, blowing air down through the fins.
+[PIC P1_CAD] (7.95, 1.00, 4.44 x 3.55 in)
+[P1_CapCAD] (7.55, 4.88, 5.23 x 0.52 in) 15 pt: Our part: 13 straight fins on a 2 mm base, under a land ring that seats the fan.
+[P1_Road1] (7.55, 5.56, 0.62 x 0.34 in) 20 pt: 01
+[P1_RoadName1] (8.25, 5.61, 1.80 x 0.22 in) 12 pt: DESIGN
+[P1_RoadText1] (10.10, 5.56, 2.68 x 0.34 in) 15 pt: CAD 138.6 g · ρrel 0.271
+[P1_Road2] (7.55, 5.93, 0.62 x 0.34 in) 20 pt: 02
+[P1_RoadName2] (8.25, 5.98, 1.80 x 0.22 in) 12 pt: SIMULATION
+[P1_RoadText2] (10.10, 5.93, 2.68 x 0.34 in) 15 pt: conjugate CFD · 1.606 K/W
+[P1_Road3] (7.55, 6.30, 0.62 x 0.34 in) 20 pt: 03
+[P1_RoadName3] (8.25, 6.35, 1.80 x 0.22 in) 12 pt: BUILD
+[P1_RoadText3] (10.10, 6.30, 2.68 x 0.34 in) 15 pt: upright · E = 66.7 J/mm³
+[P1_Road4] (7.55, 6.67, 0.62 x 0.34 in) 20 pt: 04
+[P1_RoadName4] (8.25, 6.72, 1.80 x 0.22 in) 12 pt: TEST
+[P1_RoadText4] (10.10, 6.67, 2.68 x 0.34 in) 15 pt: Reff over the final 60 s
+[FooterSource] (0.55, 7.12, 10.30 x 0.28 in) 12 pt: Sources: course guide Fig. 3 (interface and flow path); report §1 (geometry, CAD values)
+[FooterPage] (10.95, 7.12, 1.83 x 0.28 in) 12 pt: 1 / 8
+
+=== Slide 2 ===
+[Kicker] (0.55, 0.42, 3.80 x 0.26 in) 12 pt: 01  ·  DESIGN
+[Rail1] (6.67, 0.42, 1.30 x 0.26 in) 12 pt: 01  DESIGN
+[Rail2] (8.39, 0.42, 1.60 x 0.26 in) 12 pt: 02  SIMULATION
+[Rail3] (10.41, 0.42, 1.05 x 0.26 in) 12 pt: 03  BUILD
+[Rail4] (11.88, 0.42, 0.90 x 0.26 in) 12 pt: 04  TEST
+[Title] (0.55, 0.70, 12.23 x 0.52 in) 30 pt: Designed interface by interface
+[Deck] (0.55, 1.28, 11.95 x 0.36 in) 18 pt: Each requirement in the course guide maps to a feature of the part.
+[FooterSource] (0.55, 6.88, 10.30 x 0.28 in) 12 pt: Sources: report §1 and §4 (geometry, manufacturability self-check); course guide §2, §2.3, §3.1
+[FooterPage] (10.95, 6.88, 1.83 x 0.28 in) 12 pt: 2 / 8
+[PIC P2_Section] (0.55, 1.82, 3.72 x 2.69 in)
+[PIC P2_Top] (4.42, 1.82, 1.72 x 1.95 in)
+[P2_CapDrawings] (0.55, 4.66, 5.60 x 0.78 in) 15 pt: Section (left) and top view (right): 2 mm base, 26 mm fins, and a 2 mm land ring with a 36 × 36 mm opening over 12 open channels, 2.167 mm wide.
+[P2_RhoV] (0.55, 5.52, 2.10 x 0.68 in) 40 pt: 0.271
+[P2_RhoL] (2.75, 5.54, 3.40 x 1.02 in) 15 pt: ρrel (CAD): inside the 0.15–0.40 band the course calls a good fin field.
+[P2_List_H1] (6.75, 1.82, 2.95 x 0.22 in) 12 pt: COURSE REQUIREMENT
+[P2_List_H2] (9.85, 1.82, 2.93 x 0.22 in) 12 pt: THIS PART
+[P2_List_R1C1] (6.75, 2.18, 2.95 x 0.78 in) 15 pt: Fit a 40 × 40 × 40 mm box above the CPU
+[P2_List_R1C2] (9.85, 2.18, 2.93 x 0.78 in) 15 pt: 30 mm tall: 2 + 26 + 2 mm
+[P2_List_R2C1] (6.75, 3.08, 2.95 x 0.78 in) 15 pt: Solid flat 40 × 40 mm contact face; base ≥ 2.0 mm
+[P2_List_R2C2] (9.85, 3.08, 2.93 x 0.78 in) 15 pt: 40 × 40 mm face on a 2.0 mm base
+[P2_List_R3C1] (6.75, 3.98, 2.95 x 0.78 in) 15 pt: Fan rests on one flat top face; nothing protruding
+[P2_List_R3C2] (9.85, 3.98, 2.93 x 0.78 in) 15 pt: Land ring, flat at z = 30 mm; fin tips 2 mm lower
+[P2_List_R4C1] (6.75, 4.88, 2.95 x 0.78 in) 15 pt: Fin field open: air in at the top, out at the sides
+[P2_List_R4C2] (9.85, 4.88, 2.93 x 0.78 in) 15 pt: 36 × 36 mm opening; 12 channels open at both ends
+[P2_List_R5C1] (6.75, 5.78, 2.95 x 0.78 in) 15 pt: Features ≥ 0.30 mm; powder must escape
+[P2_List_R5C2] (9.85, 5.78, 2.93 x 0.78 in) 15 pt: 1.0 mm fins; 2.167 mm gaps, no sealed cavity
+
+=== Slide 3 ===
+[Kicker] (0.55, 0.42, 3.80 x 0.26 in) 12 pt: 01  ·  DESIGN
+[Rail1] (6.67, 0.42, 1.30 x 0.26 in) 12 pt: 01  DESIGN
+[Rail2] (8.39, 0.42, 1.60 x 0.26 in) 12 pt: 02  SIMULATION
+[Rail3] (10.41, 0.42, 1.05 x 0.26 in) 12 pt: 03  BUILD
+[Rail4] (11.88, 0.42, 0.90 x 0.26 in) 12 pt: 04  TEST
+[Title] (0.55, 0.70, 12.23 x 0.52 in) 30 pt: Straight fins win a 98-candidate screen
+[Deck] (0.55, 1.28, 11.95 x 0.36 in) 18 pt: Four topology families in one 1D model; on 316L, more convection buys little.
+[FooterSource] (0.55, 6.88, 10.30 x 0.28 in) 12 pt: Sources: 1D topology sweep, 98 candidates (team data, 2026-11-27); report §3.1 (1D h-trend); course guide §2.1–2.2
+[FooterPage] (10.95, 6.88, 1.83 x 0.28 in) 12 pt: 3 / 8
+[PIC P3_Candidates] (0.83, 1.82, 5.54 x 3.30 in)
+[P3_CapCand] (0.55, 5.18, 6.10 x 0.55 in) 15 pt: Best printable, non-eliminated candidate of each family (one 1D model, 98 screened); mass above each bar. 1D, not CFD.
+[PIC P3_Htrend] (7.02, 1.82, 5.63 x 3.30 in)
+[P3_CapHtrend] (6.90, 5.18, 5.88 x 0.55 in) 15 pt: 1D estimate only: R stays above the 1.077 K/W target even at h = 80.
+[P3_Decision] (0.55, 5.82, 6.10 x 0.80 in) 16 pt: Decision: keep straight fins. Segmented fins trail by 2%; pins and lattice by 52–64%.
+[S-H_text] (7.08, 5.92, 5.52 x 0.60 in) 18 pt: Solid-model check: h = 30 / 50 / 80 W/(m²·K)
+[S-H_tag] (11.68, 5.86, 0.95 x 0.24 in) 12 pt: S-H
+
+=== Slide 4 ===
+[Kicker] (0.55, 0.42, 3.80 x 0.26 in) 12 pt: 02  ·  SIMULATION
+[Rail1] (6.67, 0.42, 1.30 x 0.26 in) 12 pt: 01  DESIGN
+[Rail2] (8.39, 0.42, 1.60 x 0.26 in) 12 pt: 02  SIMULATION
+[Rail3] (10.41, 0.42, 1.05 x 0.26 in) 12 pt: 03  BUILD
+[Rail4] (11.88, 0.42, 0.90 x 0.26 in) 12 pt: 04  TEST
+[Title] (0.55, 0.70, 12.23 x 0.52 in) 30 pt: Conjugate CFD: flow and heat solved together
+[Deck] (0.55, 1.28, 11.95 x 0.36 in) 18 pt: No assumed heat transfer coefficient: the flow is solved, and it carries the heat away.
+[FooterSource] (0.55, 6.88, 10.30 x 0.28 in) 12 pt: Sources: report §2.1 (L1 boundaries, 7.46 CFM), §3.2 (15.7 Pa and 17.2 Pa); report Fig. 5 redrawn
+[FooterPage] (10.95, 6.88, 1.83 x 0.28 in) 12 pt: 4 / 8
+[PIC P4_Domain] (0.82, 1.82, 5.20 x 3.60 in)
+[PIC P4_Dp] (6.84, 1.82, 5.80 x 3.60 in)
+[P4_Stat1_v] (0.55, 5.62, 2.75 x 0.47 in) 28 pt: 2.2 m/s
+[P4_Stat1_l] (0.55, 6.11, 2.75 x 0.51 in) 15 pt: inlet over the 40 × 40 mm face, 25 °C
+[P4_Stat2_v] (3.44, 5.62, 2.75 x 0.47 in) 28 pt: 7.46 CFM
+[P4_Stat2_l] (3.44, 6.11, 2.75 x 0.51 in) 15 pt: ≈ 19% of the fan's rated flow: a through-sink check
+[P4_Stat3_v] (6.33, 5.62, 2.75 x 0.47 in) 28 pt: 15.7 Pa
+[P4_Stat3_l] (6.33, 6.11, 2.75 x 0.51 in) 15 pt: pressure drop across the sink (L1 model)
+[S-FAN_text] (9.40, 5.72, 3.20 x 0.80 in) 18 pt: Flow split in the 92 × 92 mm fan domain
+[S-FAN_tag] (11.68, 5.66, 0.95 x 0.24 in) 12 pt: S-FAN
+
+=== Slide 5 ===
+[Kicker] (0.55, 0.42, 3.80 x 0.26 in) 12 pt: 02  ·  SIMULATION
+[Rail1] (6.67, 0.42, 1.30 x 0.26 in) 12 pt: 01  DESIGN
+[Rail2] (8.39, 0.42, 1.60 x 0.26 in) 12 pt: 02  SIMULATION
+[Rail3] (10.41, 0.42, 1.05 x 0.26 in) 12 pt: 03  BUILD
+[Rail4] (11.88, 0.42, 0.90 x 0.26 in) 12 pt: 04  TEST
+[Title] (0.55, 0.70, 12.23 x 0.52 in) 30 pt: Three meshes, two powers: fine mesh adopted
+[Deck] (0.55, 1.28, 11.95 x 0.36 in) 18 pt: Rhs moves about 10% from the coarse to the fine mesh; the fine level is the one reported.
+[FooterSource] (0.55, 6.88, 10.30 x 0.28 in) 12 pt: Sources: report §2.3 and Table 2 (meshes at 88 W), §3.1 (65 W, fine mesh), §3.3 (1D against CFD); COMSOL mesh plots
+[FooterPage] (10.95, 6.88, 1.83 x 0.28 in) 12 pt: 5 / 8
+[PIC P5_Chart] (0.62, 1.82, 5.67 x 2.90 in)
+[P5_CapViews] (0.55, 4.80, 3.00 x 0.22 in) 12 pt: COMSOL MESH VIEWS
+[PIC P5_MeshA] (0.74, 5.08, 1.48 x 1.30 in)
+[P5_CapA] (0.55, 6.40, 1.85 x 0.24 in) 15 pt: Coarse
+[PIC P5_MeshB] (2.76, 5.08, 1.43 x 1.30 in)
+[P5_CapB] (2.55, 6.40, 1.85 x 0.24 in) 15 pt: Medium
+[PIC P5_MeshC] (4.74, 5.08, 1.47 x 1.30 in)
+[P5_CapC] (4.55, 6.40, 1.85 x 0.24 in) 15 pt: Fine (adopted)
+[P5_Kpi1V] (7.25, 1.88, 2.10 x 0.78 in) 32 pt: +5.27%
+[P5_Kpi1L] (9.45, 1.88, 3.33 x 0.78 in) 12/15 pt: Rhs change, coarse → medium | mesh study at 88 W
+[P5_Kpi2V] (7.25, 2.78, 2.10 x 0.78 in) 32 pt: +4.42%
+[P5_Kpi2L] (9.45, 2.78, 3.33 x 0.78 in) 12/15 pt: Rhs change, medium → fine | mesh study at 88 W
+[P5_Kpi3V] (7.25, 3.68, 2.10 x 0.78 in) 32 pt: 1.9%
+[P5_Kpi3L] (9.45, 3.68, 3.33 x 0.78 in) 12/15 pt: Rhs change, 65 W against 88 W | fine mesh
+[P5_Kpi4V] (7.25, 4.58, 2.10 x 0.78 in) 32 pt: 5%
+[P5_Kpi4L] (9.45, 4.58, 3.33 x 0.78 in) 12/15 pt: 1D estimate against CFD | 1.530 against 1.606 K/W at 65 W, fine mesh
+[P5_Note] (7.25, 5.56, 5.53 x 1.06 in) 15 pt: Mesh study at 88 W: Rhs 1.4268 → 1.5061 → 1.5757 K/W; Tbase,avg 423.71 → 430.69 → 436.81 K. Both steps exceed the 2% criterion, so the fine level is adopted as the most conservative.
+
+=== Slide 6 ===
+[Kicker] (0.55, 0.42, 3.80 x 0.26 in) 12 pt: 02  ·  SIMULATION
+[Rail1] (6.67, 0.42, 1.30 x 0.26 in) 12 pt: 01  DESIGN
+[Rail2] (8.39, 0.42, 1.60 x 0.26 in) 12 pt: 02  SIMULATION
+[Rail3] (10.41, 0.42, 1.05 x 0.26 in) 12 pt: 03  BUILD
+[Rail4] (11.88, 0.42, 0.90 x 0.26 in) 12 pt: 04  TEST
+[Title] (0.55, 0.70, 12.23 x 0.52 in) 30 pt: Predicted 129.4 °C at 65 W; 1.606 K/W for the sink
+[Deck] (0.55, 1.28, 11.95 x 0.36 in) 18 pt: Conjugate model on the fine mesh, through-sink inlet: 65 W on the contact face, air in at 2.2 m/s.
+[FooterSource] (0.55, 6.88, 10.30 x 0.28 in) 12 pt: Sources: report §3.1 (65 W and 88 W results, L1 CHT, fine mesh), §2.2 (inlet area); COMSOL result plot, report Fig. 4a
+[FooterPage] (10.95, 6.88, 1.83 x 0.28 in) 12 pt: 6 / 8
+[PIC P6_Gauge] (0.55, 1.82, 7.17 x 3.67 in)
+[P6_Stat1V] (0.55, 5.68, 2.30 x 0.36 in) 20 pt: 1.49×
+[P6_Stat1L] (0.55, 6.06, 2.30 x 0.52 in) 15 pt: the 95 °C target of 1.077 K/W
+[P6_Stat2V] (3.00, 5.68, 2.30 x 0.36 in) 20 pt: 16 W/(m·K)
+[P6_Stat2L] (3.00, 6.06, 2.30 x 0.52 in) 15 pt: 316L conductivity limits the fins
+[P6_Stat3V] (5.45, 5.68, 2.30 x 0.36 in) 20 pt: 10.6%
+[P6_Stat3L] (5.45, 6.06, 2.30 x 0.52 in) 15 pt: net top opening vs fan face (area ratio)
+[PIC P6_TempField] (8.10, 1.87, 4.68 x 4.25 in)
+[P6_CapField] (8.10, 6.14, 4.68 x 0.50 in) 15 pt: Surface temperature at 65 W, fine mesh (COMSOL, unmodified; scale in K).
+
+=== Slide 7 ===
+[Kicker] (0.55, 0.42, 3.80 x 0.26 in) 12 pt: 03  ·  BUILD
+[Rail1] (6.67, 0.42, 1.30 x 0.26 in) 12 pt: 01  DESIGN
+[Rail2] (8.39, 0.42, 1.60 x 0.26 in) 12 pt: 02  SIMULATION
+[Rail3] (10.41, 0.42, 1.05 x 0.26 in) 12 pt: 03  BUILD
+[Rail4] (11.88, 0.42, 0.90 x 0.26 in) 12 pt: 04  TEST
+[Title] (0.55, 0.70, 12.23 x 0.52 in) 30 pt: Printed upright at E = 66.7 J/mm³
+[Deck] (0.55, 1.28, 11.95 x 0.36 in) 18 pt: E = P / (v · t · h) puts the process point inside the 316L window of 60–100 J/mm³.
+[FooterSource] (0.55, 6.88, 10.30 x 0.28 in) 12 pt: Sources: report §4 and Table 4 (orientation, parameters, scan strategy; Fig. 6 redrawn), §5 and Table 5 (CAD-to-part points)
+[FooterPage] (10.95, 6.88, 1.83 x 0.28 in) 12 pt: 7 / 8
+[PIC P7_Window] (0.55, 1.82, 5.30 x 3.45 in)
+[S-PART_text] (6.48, 1.92, 2.69 x 3.25 in) 15/18 pt: Photo of the printed part | with caliper dimensions
+[S-PART_tag] (8.25, 1.86, 0.95 x 0.24 in) 12 pt: S-PART
+[P7_CapRecord] (9.70, 1.82, 3.08 x 0.22 in) 12 pt: PRINT RECORD
+[P7_Rec1V] (9.70, 2.14, 3.08 x 0.34 in) 20 pt: 200 W
+[P7_Rec1L] (9.70, 2.48, 3.08 x 0.25 in) 15 pt: laser power P
+[P7_Rec2V] (9.70, 2.77, 3.08 x 0.34 in) 20 pt: 1000 mm/s
+[P7_Rec2L] (9.70, 3.11, 3.08 x 0.25 in) 15 pt: scan speed v
+[P7_Rec3V] (9.70, 3.40, 3.08 x 0.34 in) 20 pt: 0.10 mm
+[P7_Rec3L] (9.70, 3.74, 3.08 x 0.25 in) 15 pt: hatch spacing
+[P7_Rec4V] (9.70, 4.03, 3.08 x 0.34 in) 20 pt: 30 µm
+[P7_Rec4L] (9.70, 4.37, 3.08 x 0.25 in) 15 pt: layer thickness
+[P7_Rec5V] (9.70, 4.66, 3.08 x 0.34 in) 20 pt: 67°
+[P7_Rec5L] (9.70, 5.00, 3.08 x 0.25 in) 15 pt: stripe rotation per layer
+[P7_CapCheck] (0.55, 5.36, 6.00 x 0.22 in) 12 pt: CAD-TO-PART: TWO POINTS TO CHECK
+[PIC P7_Bridge] (0.55, 5.64, 0.98 x 0.98 in)
+[P7_Pt1] (1.75, 5.64, 4.55 x 0.98 in) 15 pt: (i) The land bridges the fin gaps in 2.167 mm spans: the undersides are the place to look.
+[PIC P7_Cavity] (6.95, 5.64, 1.25 x 0.98 in)
+[P7_Pt2] (8.45, 5.64, 4.33 x 0.98 in) 15 pt: (ii) Fin tips sit 2 mm below the land: a 36 × 36 × 2 mm recess faces the fan hub.
+
+=== Slide 8 ===
+[Kicker] (0.55, 0.42, 3.80 x 0.26 in) 12 pt: 04  ·  TEST
+[Rail1] (6.67, 0.42, 1.30 x 0.26 in) 12 pt: 01  DESIGN
+[Rail2] (8.39, 0.42, 1.60 x 0.26 in) 12 pt: 02  SIMULATION
+[Rail3] (10.41, 0.42, 1.05 x 0.26 in) 12 pt: 03  BUILD
+[Rail4] (11.88, 0.42, 0.90 x 0.26 in) 12 pt: 04  TEST
+[Title] (0.55, 0.70, 12.23 x 0.52 in) 30 pt: After the talks: what the rig will measure
+[Deck] (0.55, 1.28, 11.95 x 0.36 in) 18 pt: Talks first, testing after (course guide §3): how the part is scored, and how we compare.
+[FooterSource] (0.55, 6.88, 10.30 x 0.28 in) 12 pt: Sources: course guide §3 (procedure and data sheet) and §3.1 (metrics); report §1 (metric definitions, CAD mass)
+[FooterPage] (10.95, 6.88, 1.83 x 0.28 in) 12 pt: 8 / 8
+[PIC P8_Board] (0.55, 1.82, 3.55 x 2.66 in)
+[PIC P8_FanRef] (4.28, 1.82, 1.99 x 2.66 in)
+[P8_CapPhotos] (0.55, 4.54, 5.75 x 0.50 in) 15 pt: The course test board (guide Fig. 4) and the stock aluminium cooler that sets ΔTref.
+[P8_Chev1] (0.55, 5.18, 1.62 x 0.82 in) 14 pt: Mount | 0–2 min
+[P8_Chev2] (1.91, 5.18, 1.62 x 0.82 in) 14 pt: Load | 2–5 min
+[P8_Chev3] (3.27, 5.18, 1.62 x 0.82 in) 14 pt: Score | 5–6 min
+[P8_Chev4] (4.63, 5.18, 1.62 x 0.82 in) 14 pt: Swap | 6–7 min
+[P8_CapProtocol] (0.55, 6.10, 5.75 x 0.52 in) 15 pt: About 7 minutes per team on one rig; the score is the average of the final 60 s, load still on.
+[PIC P8_Compare] (6.76, 1.82, 5.92 x 1.70 in)
+[TABLE P8_Table] (6.65, 3.70, 6.13 x 2.22 in) | Metric || How the course scores it || From our side
+[TABLE P8_Table] (6.65, 3.70, 6.13 x 2.22 in) | Reff || (TCPU,avg − Tamb,avg) / PCPU,avg, final 60 s || 1.606 K/W is Rhs, the sink body alone
+[TABLE P8_Table] (6.65, 3.70, 6.13 x 2.22 in) | ρrel || m / 512 g, weighed part || CAD 0.271 (138.6 g)
+[TABLE P8_Table] (6.65, 3.70, 6.13 x 2.22 in) | FoM || (ΔTref − ΔTeff) / ρrel; ΔTref from the stock cooler || Computed after the test
+[P8_Scope] (6.65, 6.02, 6.13 x 0.60 in) 18 pt: Rhs and Reff are different quantities: compared with the difference stated, never subtracted.
+
+slides: 8

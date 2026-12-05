@@ -1,0 +1,8 @@
+key,value,unit,used_on,how_to_get
+R_solid_h30,,K/W,slide 3,"Solid heat-transfer model of the sink alone: h = 30 W/(m2.K) on the air-exposed surfaces (never the contact face), 65 W on the 40 x 40 mm face; R_hs = (T_base,avg - 298.15 K) / 65"
+R_solid_h50,,K/W,slide 3,same model at h = 50
+R_solid_h80,,K/W,slide 3,same model at h = 80
+flow_through_fin_pct,,%,slide 4,"92 x 92 mm flow-only model, inlet mass flow 0.02205 kg/s (40 CFM): share of the inlet flow that passes through the fin field"
+mass_measured_g,,g,"slides 2, 7, 8",weigh the printed part; rho_rel = m / 512 g
+part_photo,,file,slide 7,"photo of the printed part saved under draft_ppt/assets/, e.g. assets/part_photo.jpg"
+caliper_note,,text,slide 7,one line with the measured envelope, base thickness and fin thickness
