@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""SMMG3810 roadshow deck v0.3: eight slides in four visible parts.
+"""SMMG3810 roadshow deck v0.4: eight slides in four visible parts.
 
 Story: 01 Design (slides 1-3) -> 02 Simulation (4-6) -> 03 Build (7) -> 04 Test (8).
 Slide 1 is the opening: the brief, the part, and the four-part roadmap.
@@ -17,7 +17,7 @@ team_data.py).  A blank value shows as a plain grey slot and is listed at the en
 of the build; nothing is invented.  The topology screen on slide 3 is computed
 from the raw 1D sweep rows.
 
-    python build_deck.py            -> SMMG3810_roadshow_v0.3.pptx + self-check
+    python build_deck.py            -> SMMG3810_roadshow_v0.4.pptx + self-check
 """
 import os
 import re
@@ -39,7 +39,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(BASE, "assets")
 GEN = os.path.join(ASSETS, "gen")
 COURSE = os.path.join(ASSETS, "course")
-OUT = os.path.join(BASE, "SMMG3810_roadshow_v0.3.pptx")
+OUT = os.path.join(BASE, "SMMG3810_roadshow_v0.4.pptx")
 
 RES = team_data.load_results()
 CAND = team_data.candidate_summary()
@@ -73,10 +73,12 @@ MIN_PIC = {1: 2, 2: 2, 3: 2, 4: 2, 5: 4, 6: 2, 7: 3, 8: 3}
 
 
 def required_slots():
-    """A slot stays on a slide only while its value is blank in team_results.csv."""
+    """A slot stays on a slide only while its value is blank in team_results.csv.
+
+    Slide 3 no longer needs one: the instructor's answer of 2026-12-06 closes the
+    h = 30 / 50 / 80 item for a model that already couples solid and fluid.
+    """
     need = {}
-    if SOLID is None:
-        need[3] = ("S-H",)
     if not FLOW:
         need[4] = ("S-FAN",)
     if PHOTO is None:
@@ -304,6 +306,15 @@ def chevron(slide, x, y, w, h, lines, name, adj=0.22):
     return sp
 
 
+def add_note_box(slide, x, y, w, h, text, name):
+    """A neutral record, not a placeholder: no slot ID, no dashed outline."""
+    add_rect(slide, x, y, w, h, fill=SLOT_FILL, line=None, name=name + "_box")
+    t = add_text(slide, x + 0.22, y + 0.10, w - 0.44, h - 0.20, anchor=MSO_ANCHOR.MIDDLE,
+                 name=name + "_text", label="note")
+    pr = para(t, first=True, spacing=1.05)
+    run(pr, text, 15, SLOT_TEXT)
+
+
 def add_slot(slide, x, y, w, h, name, main, helper=None):
     """Grey dashed placeholder naming what goes there; the shape name is the slot ID."""
     add_rect(slide, x, y, w, h, fill=SLOT_FILL, line=SLOT_LINE, line_w=1.0,
@@ -420,7 +431,7 @@ def fill_cell(gf, r, c, blocks, align=PP_ALIGN.LEFT, slot=False, borders=None,
 def frame_deck(prs):
     prs.slide_width = Emu(12192000)
     prs.slide_height = Emu(6858000)
-    prs.core_properties.title = "Final roadshow v0.3"
+    prs.core_properties.title = "Final roadshow v0.4"
     prs.core_properties.author = "Project team"
 
 
@@ -581,7 +592,7 @@ def build_p3(prs):
     header(s, 3, "Straight fins win a %d-candidate screen" % CAND["rows"],
            "Four topology families in one 1D model; on 316L, more convection buys little.")
     footer(s, "Sources: 1D topology sweep, %d candidates (team data, 2026-11-27); report §3.1 (1D h-trend); "
-              "course guide §2.1–2.2" % CAND["rows"], 3)
+              "guide §2.1–2.2; consultation 2026-12-06" % CAND["rows"], 3)
 
     pic(s, GEN, "candidates.png", 0.55, BODY_Y, 6.10, 3.30, "P3_Candidates")
     caption(s, 0.55, 5.18, 6.10, 0.55,
@@ -590,7 +601,8 @@ def build_p3(prs):
     pic(s, GEN, "htrend.png", 6.90, BODY_Y, 5.88, 3.30, "P3_Htrend")
     caption(s, 6.90, 5.18, 5.88, 0.55,
             "Solid model (squares) against the 1D estimate (line), h = 30 to 80." if SOLID
-            else "1D estimate only: R stays above the 1.077 K/W target even at h = 80.", "P3_CapHtrend")
+            else "1D estimate: R stays above the 1.077 K/W target even at h = 80; the coupled model takes h as an output, "
+            "not an input.", "P3_CapHtrend")
 
     statement(s, 0.55, 5.82, 6.10, 0.80,
               "Decision: keep straight fins. Segmented fins trail by %d%%; pins and lattice by %d–%d%%."
@@ -603,7 +615,9 @@ def build_p3(prs):
             run(pr, "%.2f K/W" % v, 20, NAVY, bold=True)
             caption(s, x, 6.20, 1.86, 0.42, "solid model at h = %d" % h_, "P3_H%dL" % h_, size=12)
     else:
-        add_slot(s, 6.90, 5.82, 5.88, 0.80, "S-H", "Solid-model check: h = 30 / 50 / 80 W/(m²·K)")
+        add_note_box(s, 6.90, 5.82, 5.88, 0.80,
+                     "h = 30 / 50 / 80 is for h-only models: with solid-fluid coupling run, no check needed.",
+                     "P3_HSource")
     set_notes(s, 3)
     return s
 
@@ -803,12 +817,12 @@ BEST_M = ", ".join("%.0f" % f["mass"] for f in FAM)
 N_ALL = " / ".join(str(f["n"]) for f in FAM)
 N_OK = " / ".join(str(f["n_ok"]) for f in FAM)
 
-QA_H = ("Q: Where is the h = 30 / 50 / 80 check?  A: On a separate solid model, with h on the air-exposed "
-        "surfaces only: R_hs is %s K/W at h = 30, 50 and 80 (65 W)." % ", ".join("%.2f" % v for v in SOLID)
-        if SOLID else
-        "Q: Where is the h = 30 / 50 / 80 check?  A: It runs on a separate solid model, not inside the "
-        "conjugate model. Until that run is in team_results.csv, say only what exists: the 1D trend is "
-        "2.07 / 1.53 / 1.19 K/W (1D estimate). Do not say it was waived.")
+QA_H = ("Q: Where is the h = 30 / 50 / 80 check?  A: " + (
+    "On a separate solid model, with h on the air-exposed surfaces only: R_hs is %s K/W at h = 30, 50 and 80 (65 W)."
+    % ", ".join("%.2f" % v for v in SOLID) if SOLID else
+    "Not needed for us: the instructor answered in writing on 2026-12-06 that a model coupling heat transfer in "
+    "solid and fluid needs no h-value check; those values are for uncoupled, heat-transfer-only runs. The 1D trend, "
+    "2.07 / 1.53 / 1.19 K/W, is still shown on the slide as a 1D estimate."))
 QA_FLOW = ("Q: How much of the inlet flow passes through the fins?  A: %s%% in the 92 × 92 mm flow model "
            "(inlet 0.02205 kg/s, 40 CFM)." % FLOW if FLOW else
            "Q: How much of the inlet flow passes through the fins?  A: The 92 × 92 mm flow model gives that "
@@ -878,13 +892,15 @@ NOTES = {
          "针阵列和点阵（常见的 AM 几何，点阵是课程点名的）差 %d–%d%%——这就是“保留直翅”的依据，也是对“AM 特征”一问的回答。"
          "右图：1D 趋势，h 从 50 提到 80 只降到 1.19。口径三条：①一律说 1D，不说 CFD；②扫描里的直翅是 16–28 片、"
          "0.8 mm、28 mm 高，不是打印的 13 片 1.0 mm 件，所以图上做了归一化，不与第 6 页的 1.606 直接比；"
-         "③h 三档的固体模型数值填进 team_results.csv 后，图上自动出现方块，右下角的灰框自动换成三个数。"
+         "③右下那句话是老师 2026-12-06 的书面答复：已经做了固液共轭的，不用再查 h 三档；h 值是给“只做传热”的非耦合算例用的——被问到就按这句答，不要说“豁免”。"
          % (CAND["rows"], SEG_GAP, WORST[0], WORST[1]), False),
         ("[工况 Conditions]", True),
         ("1D topology sweep (team data, 2026-11-27): %d rows; per family (straight / segmented / pins / lattice) "
          "screened %s, printable and not eliminated %s; bars = lowest R_hs of the latter, %s K/W, mass %s g; "
          "one 1D series model, each at its own fan operating point. 1D h-trend 2.07 / 1.53 / 1.19 K/W at h = 30 / 50 / 80 (report L67). "
-         "出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）。" % (CAND["rows"], N_ALL, N_OK, BEST_R, BEST_M), False),
+         "Instructor’s written answer (course consultation, 2026-12-06): with heat transfer in solid and fluid coupled, no h-value check is "
+         "needed; the listed h values are for uncoupled heat-transfer-only runs. "
+         "出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）；邮件答复 2026-12-06。" % (CAND["rows"], N_ALL, N_OK, BEST_R, BEST_M), False),
         ("[备答 Q&A]", True),
         ("Q: Is there an AM-specific feature?  A: Not in the printed part: it keeps straight fins. Lattice, the "
          "course's example, and pin arrays were screened against straight fins in one 1D model and came out %d to "

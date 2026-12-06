@@ -63,10 +63,13 @@ def candidate_summary():
 
 
 def missing(res):
-    """Human-readable list of the values still blank in team_results.csv."""
+    """Human-readable list of the values still blank in team_results.csv.
+
+    The h = 30 / 50 / 80 item is not listed: the instructor answered in writing on
+    2026-12-06 that a model coupling heat transfer in solid and fluid needs no
+    h-value check, so those three keys were retired from the CSV.
+    """
     out = []
-    if solid_values(res) is None:
-        out.append("R_solid_h30 / R_solid_h50 / R_solid_h80 (slide 3: h = 30 / 50 / 80 solid model)")
     if not res.get("flow_through_fin_pct"):
         out.append("flow_through_fin_pct (slide 4: 92 x 92 mm flow split)")
     if not res.get("mass_measured_g"):

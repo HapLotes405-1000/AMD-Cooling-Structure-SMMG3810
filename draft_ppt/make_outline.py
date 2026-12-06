@@ -26,7 +26,7 @@ PAGES = [
      "section_ours.png（剖面）；top_ours.png（俯视）；五行“课程要求 → 本件”；大数字 ρ_rel"),
     (3, "拓扑筛选：直鳍胜出", "Straight fins win a %d-candidate screen" % b.CAND["rows"],
      "四个拓扑族放进同一个 1D 模型比较；316L 上提高对流收益很小。",
-     "candidates.png（读原始 CSV 现算）；htrend.png（1D 趋势，填入固体模型三档后自动叠加方块）；决策句；S-H"),
+     "candidates.png（读原始 CSV 现算）；htrend.png（1D 趋势）；决策句；老师答复的记录条"),
     (4, "共轭传热模型", "Conjugate CFD: flow and heat solved together",
      "不假设对流系数：流场直接求解，并把热量带走。",
      "domain.png（流场域剖面）；dp.png（压降）；三个大数字；S-FAN"),
@@ -58,7 +58,8 @@ REQUIREMENTS = [
     ("L285–287", "a candid comparison of prediction and measurement", "第 8 页：对照方案",
      "展示时做不了——先讲后测（L39–40、L124）；对照在测试后的课程数据表上完成"),
     ("L45–53", "包络、接触面、底板 ≥ 2.0 mm、风扇平面、鳍区开放", "第 2 页", "满足；鳍尖比顶圈低 2 mm，不共面，表内照实写"),
-    ("L76–78、L91", "h = 50 基线；h = 30 / 50 / 80 敏感性", "第 3 页", "基线与 1D 趋势已有；固体模型三档填 team_results.csv"),
+    ("L76–78、L91", "h = 50 基线；h = 30 / 50 / 80 敏感性", "第 3 页",
+     "老师 2026-12-06 书面答复：已做固液共轭的不用再查 h；h 值只用于非耦合的纯传热算例 → 第 3 页标注并进备答；1D 趋势仍在图上"),
     ("L83–85", "65 W、k = 16、25 °C；报告 R_hs 并写明工况；88 W 裕度", "第 4、5、6 页", "满足"),
     ("L86–88", "2.2 m/s 过 92 mm 风扇面或等效质量流量；过鳍流量比例", "第 4 页",
      "边界满足（入口为 40×40 过鳍校核）；流量比例填 team_results.csv"),
@@ -70,7 +71,7 @@ REQUIREMENTS = [
 def main():
     out = []
     add = out.append
-    add("# 路演大纲 Presentation Outline（v0.3 · 8 页 · 四段式）\n")
+    add("# 路演大纲 Presentation Outline（v0.4 · 8 页 · 四段式）\n")
     add("> 本文件由 `make_outline.py` 从 `build_deck.py` 直接生成：口播稿、工况、备答与 pptx 的讲者备注逐字相同。"
         "改内容请改 `build_deck.py`，再运行 `python build_deck.py` 和 `python make_outline.py`。\n")
     add("> 口径：幻灯片英文；本大纲与讲者备注双语。行号指课程原文 txt 的行号。\n")

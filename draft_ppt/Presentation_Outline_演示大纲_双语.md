@@ -1,4 +1,4 @@
-# 路演大纲 Presentation Outline（v0.3 · 8 页 · 四段式）
+# 路演大纲 Presentation Outline（v0.4 · 8 页 · 四段式）
 
 > 本文件由 `make_outline.py` 从 `build_deck.py` 直接生成：口播稿、工况、备答与 pptx 的讲者备注逐字相同。改内容请改 `build_deck.py`，再运行 `python build_deck.py` 和 `python make_outline.py`。
 
@@ -35,7 +35,7 @@
 | L282–287 | Clear six-minute story；readable figures；balanced participation；strong Q&A | 四段式 + 章节导航；最小 12 pt；110/110/110；每页备注有备答 | 满足 |
 | L285–287 | a candid comparison of prediction and measurement | 第 8 页：对照方案 | 展示时做不了——先讲后测（L39–40、L124）；对照在测试后的课程数据表上完成 |
 | L45–53 | 包络、接触面、底板 ≥ 2.0 mm、风扇平面、鳍区开放 | 第 2 页 | 满足；鳍尖比顶圈低 2 mm，不共面，表内照实写 |
-| L76–78、L91 | h = 50 基线；h = 30 / 50 / 80 敏感性 | 第 3 页 | 基线与 1D 趋势已有；固体模型三档填 team_results.csv |
+| L76–78、L91 | h = 50 基线；h = 30 / 50 / 80 敏感性 | 第 3 页 | 老师 2026-12-06 书面答复：已做固液共轭的不用再查 h；h 值只用于非耦合的纯传热算例 → 第 3 页标注并进备答；1D 趋势仍在图上 |
 | L83–85 | 65 W、k = 16、25 °C；报告 R_hs 并写明工况；88 W 裕度 | 第 4、5、6 页 | 满足 |
 | L86–88 | 2.2 m/s 过 92 mm 风扇面或等效质量流量；过鳍流量比例 | 第 4 页 | 边界满足（入口为 40×40 过鳍校核）；流量比例填 team_results.csv |
 | L89–90 | 两个以上变体或一次扫描，并说明改变了哪个决定 | 第 3 页 | 满足：98 个候选的 1D 扫描 + 决策句 |
@@ -47,15 +47,12 @@
 
 | key | 用在哪 | 怎么取 |
 |---|---|---|
-| `R_solid_h30` | slide 3 | Solid heat-transfer model of the sink alone: h = 30 W/(m2.K) on the air-exposed surfaces (never the contact face), 65 W on the 40 x 40 mm face; R_hs = (T_base,avg - 298.15 K) / 65 |
-| `R_solid_h50` | slide 3 | same model at h = 50 |
-| `R_solid_h80` | slide 3 | same model at h = 80 |
 | `flow_through_fin_pct` | slide 4 | 92 x 92 mm flow-only model, inlet mass flow 0.02205 kg/s (40 CFM): share of the inlet flow that passes through the fin field |
 | `mass_measured_g` | slides 2, 7, 8 | weigh the printed part; rho_rel = m / 512 g |
 | `part_photo` | slide 7 | photo of the printed part saved under draft_ppt/assets/, e.g. assets/part_photo.jpg |
 | `caliper_note` | slide 7 | one line with the measured envelope |
 
-当前仍为空：R_solid_h30 / R_solid_h50 / R_solid_h80 (slide 3: h = 30 / 50 / 80 solid model)；flow_through_fin_pct (slide 4: 92 x 92 mm flow split)；mass_measured_g (slides 2, 7, 8: weighed mass)；part_photo (slide 7: photo of the printed part)。
+当前仍为空：flow_through_fin_pct (slide 4: 92 x 92 mm flow split)；mass_measured_g (slides 2, 7, 8: weighed mass)；part_photo (slide 7: photo of the printed part)。
 
 ## 四、逐页大纲
 
@@ -90,15 +87,15 @@
 
 **拓扑筛选：直鳍胜出** ｜ Speaker A · 35 s ｜ 四个拓扑族放进同一个 1D 模型比较；316L 上提高对流收益很小。
 
-- **画面**：candidates.png（读原始 CSV 现算）；htrend.png（1D 趋势，填入固体模型三档后自动叠加方块）；决策句；S-H
+- **画面**：candidates.png（读原始 CSV 现算）；htrend.png（1D 趋势）；决策句；老师答复的记录条
 - **英文口播稿**：We screened four topology families with a one-dimensional model, 98 candidates in all. Straight fins came out lowest. Segmented fins are within two percent. Pin arrays and lattice, the usual AM choices, are 52 to 64 percent worse in the same model. So the printed part keeps straight fins. A 1D trend also shows that more convection buys little on 316L: at eighty the estimate only drops to 1.19.
-- **中文要点**：左图：四个拓扑族各取“可打印且未淘汰”里最好的一个，同一个 1D 模型，共 98 个候选；直翅最低，分段鳍差 2% 以内，针阵列和点阵（常见的 AM 几何，点阵是课程点名的）差 52–64%——这就是“保留直翅”的依据，也是对“AM 特征”一问的回答。右图：1D 趋势，h 从 50 提到 80 只降到 1.19。口径三条：①一律说 1D，不说 CFD；②扫描里的直翅是 16–28 片、0.8 mm、28 mm 高，不是打印的 13 片 1.0 mm 件，所以图上做了归一化，不与第 6 页的 1.606 直接比；③h 三档的固体模型数值填进 team_results.csv 后，图上自动出现方块，右下角的灰框自动换成三个数。
-- **工况与出处**：1D topology sweep (team data, 2026-11-27): 98 rows; per family (straight / segmented / pins / lattice) screened 7 / 27 / 24 / 40, printable and not eliminated 6 / 27 / 24 / 10; bars = lowest R_hs of the latter, 1.064, 1.085, 1.749, 1.621 K/W, mass 162, 158, 85, 143 g; one 1D series model, each at its own fan operating point. 1D h-trend 2.07 / 1.53 / 1.19 K/W at h = 30 / 50 / 80 (report L67). 出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）。
+- **中文要点**：左图：四个拓扑族各取“可打印且未淘汰”里最好的一个，同一个 1D 模型，共 98 个候选；直翅最低，分段鳍差 2% 以内，针阵列和点阵（常见的 AM 几何，点阵是课程点名的）差 52–64%——这就是“保留直翅”的依据，也是对“AM 特征”一问的回答。右图：1D 趋势，h 从 50 提到 80 只降到 1.19。口径三条：①一律说 1D，不说 CFD；②扫描里的直翅是 16–28 片、0.8 mm、28 mm 高，不是打印的 13 片 1.0 mm 件，所以图上做了归一化，不与第 6 页的 1.606 直接比；③右下那句话是老师 2026-12-06 的书面答复：已经做了固液共轭的，不用再查 h 三档；h 值是给“只做传热”的非耦合算例用的——被问到就按这句答，不要说“豁免”。
+- **工况与出处**：1D topology sweep (team data, 2026-11-27): 98 rows; per family (straight / segmented / pins / lattice) screened 7 / 27 / 24 / 40, printable and not eliminated 6 / 27 / 24 / 10; bars = lowest R_hs of the latter, 1.064, 1.085, 1.749, 1.621 K/W, mass 162, 158, 85, 143 g; one 1D series model, each at its own fan operating point. 1D h-trend 2.07 / 1.53 / 1.19 K/W at h = 30 / 50 / 80 (report L67). Instructor’s written answer (course consultation, 2026-12-06): with heat transfer in solid and fluid coupled, no h-value check is needed; the listed h values are for uncoupled heat-transfer-only runs. 出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）；邮件答复 2026-12-06。
 - **备答**：
   - Q: Is there an AM-specific feature?  A: Not in the printed part: it keeps straight fins. Lattice, the course's example, and pin arrays were screened against straight fins in one 1D model and came out 52 to 64 percent higher, which is why the part keeps straight fins.
   - Q: Why does the screen read about 1.06 K/W while slide 6 reads 1.606?  A: Different geometry and model. The screen rows are 16–28 fins of 0.8 mm, 28 mm tall, without a land ring, in a 1D model; 1.606 is the conjugate model on the printed 13-fin part.
   - Q: Did simulation drive the design?  A: 1D estimates and a mass target fixed the geometry before printing; the conjugate model then checked the frozen geometry and agreed with the 1D estimate within 5%.
-  - Q: Where is the h = 30 / 50 / 80 check?  A: It runs on a separate solid model, not inside the conjugate model. Until that run is in team_results.csv, say only what exists: the 1D trend is 2.07 / 1.53 / 1.19 K/W (1D estimate). Do not say it was waived.
+  - Q: Where is the h = 30 / 50 / 80 check?  A: Not needed for us: the instructor answered in writing on 2026-12-06 that a model coupling heat transfer in solid and fluid needs no h-value check; those values are for uncoupled, heat-transfer-only runs. The 1D trend, 2.07 / 1.53 / 1.19 K/W, is still shown on the slide as a 1D estimate.
 - **换页**：“[Speaker B] now takes you through the model behind these numbers.” (A → B)
 
 ### 第 4 页 · Conjugate CFD: flow and heat solved together
