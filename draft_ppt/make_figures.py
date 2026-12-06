@@ -163,6 +163,34 @@ def fig_candidates(summary):
     save(fig, "candidates.png")
 
 
+# ---- P3: the pin variant that was run and dropped (team run, 65 W, 2.2 m/s) ----
+def fig_variant(pin, finished_r=1.606, target=1.077):
+    """Two bars: the straight-fin design that was printed and the 100-pin array that was run
+    in the same coupled model before the freeze and came out worse."""
+    fig, ax = plt.subplots(figsize=(5.88, 3.30))
+    names = ["Straight fins\n(printed)", "%d-pin array\n(run, dropped)" % pin["pins"]]
+    values = [finished_r, pin["R"]]
+    colours = [NAVY, STEEL]
+    xs = [0, 1]
+    ax.bar(xs, values, color=colours, width=0.55)
+    for x, v in zip(xs, values):
+        ax.text(x, v + 0.045, "%.3f" % v, ha="center", va="bottom", fontsize=15, fontweight="bold", color=NAVY)
+    ax.axhline(target, color=GREEN, lw=1.4, ls="--", label="95 °C target: %.3f K/W" % target)
+    ax.legend(loc="upper left", fontsize=11.5, frameon=False, handlelength=1.6, borderaxespad=0.2)
+    ax.set_xlim(-0.62, 1.62)
+    ax.annotate("", xy=(0.5, pin["R"]), xytext=(0.5, finished_r),
+                arrowprops=dict(arrowstyle="<->", color=RED, lw=1.6))
+    ax.text(0.58, (pin["R"] + finished_r) / 2.0, "+%.1f%%" % ((pin["R"] / finished_r - 1) * 100),
+            color=RED, fontsize=15, fontweight="bold", va="center")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(names, fontsize=12, linespacing=1.35)
+    ax.set_ylim(0, 2.35)
+    ax.set_ylabel("Heat-sink resistance R (K/W)", fontsize=13)
+    ax.tick_params(labelsize=12)
+    ax.spines["bottom"].set_visible(False)
+    save(fig, "variant.png")
+
+
 # ---- P3: convection trend (report §3.1, 1D estimate) + solid-model check ---
 def fig_htrend(res):
     h, r = [30, 50, 80], [2.07, 1.53, 1.19]
@@ -372,6 +400,7 @@ if __name__ == "__main__":
     fig_section()
     fig_top()
     fig_candidates(team_data.candidate_summary())
+    fig_variant(team_data.PIN100)
     fig_htrend(res)
     fig_compare()
     fig_domain()

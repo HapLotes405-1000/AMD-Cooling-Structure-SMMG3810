@@ -43,6 +43,7 @@ OUT = os.path.join(BASE, "SMMG3810_roadshow_v0.4.pptx")
 
 RES = team_data.load_results()
 CAND = team_data.candidate_summary()
+PIN = team_data.PIN100
 SOLID = team_data.solid_values(RES)
 MASS = RES.get("mass_measured_g", "")
 FLOW = RES.get("flow_through_fin_pct", "")
@@ -589,35 +590,30 @@ def build_p3(prs):
     fam = CAND["families"]
     seg_gap = round((fam[1]["rel"] - 1) * 100)
     worst = sorted(round((f["rel"] - 1) * 100) for f in fam[2:])
-    header(s, 3, "Straight fins win a %d-candidate screen" % CAND["rows"],
-           "Four topology families in one 1D model; on 316L, more convection buys little.")
-    footer(s, "Sources: 1D topology sweep, %d candidates (team data, 2026-11-27); report §3.1 (1D h-trend); "
-              "guide §2.1–2.2; consultation 2026-12-06" % CAND["rows"], 3)
+    pin_pct = round((PIN["R"] / 1.606 - 1) * 100)
+    header(s, 3, "Straight fins beat every variant we ran",
+           "A %d-candidate 1D screen, then the pin array in the coupled model: both point the same way."
+           % CAND["rows"])
+    footer(s, "Sources: 1D sweep, %d candidates (2026-11-27); pin run, 65 W, 2.2 m/s (2026-12-06); report §3.1"
+              % CAND["rows"], 3)
 
-    pic(s, GEN, "candidates.png", 0.55, BODY_Y, 6.10, 3.30, "P3_Candidates")
-    caption(s, 0.55, 5.18, 6.10, 0.55,
-            "Best printable, non-eliminated candidate of each family (one 1D model, %d screened); "
-            "mass above each bar. 1D, not CFD." % CAND["rows"], "P3_CapCand")
-    pic(s, GEN, "htrend.png", 6.90, BODY_Y, 5.88, 3.30, "P3_Htrend")
-    caption(s, 6.90, 5.18, 5.88, 0.55,
-            "Solid model (squares) against the 1D estimate (line), h = 30 to 80." if SOLID
-            else "1D estimate: R stays above the 1.077 K/W target even at h = 80; the coupled model takes h as an output, "
-            "not an input.", "P3_CapHtrend")
+    pic(s, GEN, "candidates.png", 0.55, BODY_Y, 6.10, 3.05, "P3_Candidates")
+    caption(s, 0.55, 4.95, 6.10, 0.52,
+            "One 1D model, %d candidates screened. Bars: best printable, non-eliminated candidate of each family, "
+            "relative to straight fins." % CAND["rows"], "P3_CapCand")
 
-    statement(s, 0.55, 5.82, 6.10, 0.80,
-              "Decision: keep straight fins. Segmented fins trail by %d%%; pins and lattice by %d–%d%%."
-              % (seg_gap, worst[0], worst[1]), "P3_Decision", size=16)
-    if SOLID:
-        for i, (h_, v) in enumerate(zip((30, 50, 80), SOLID)):
-            x = 6.90 + i * 2.01
-            t = add_text(s, x, 5.82, 1.86, 0.36, name="P3_H%dV" % h_, label="h %d value" % h_)
-            pr = para(t, first=True, spacing=0.95)
-            run(pr, "%.2f K/W" % v, 20, NAVY, bold=True)
-            caption(s, x, 6.20, 1.86, 0.42, "solid model at h = %d" % h_, "P3_H%dL" % h_, size=12)
-    else:
-        add_note_box(s, 6.90, 5.82, 5.88, 0.80,
-                     "h = 30 / 50 / 80 is for h-only models: with solid-fluid coupling run, no check needed.",
-                     "P3_HSource")
+    pic(s, GEN, "variant.png", 6.90, BODY_Y, 5.88, 3.05, "P3_Variant")
+    caption(s, 6.90, 4.95, 5.88, 0.52,
+            "Run in the coupled model before the freeze: 100 pins, 2 × 2 × 20 mm. It came out %d%% worse."
+            % pin_pct, "P3_CapVariant")
+
+    statement(s, 0.55, 5.60, 6.10, 0.92,
+              "The 1D screen put pins and lattice %d\u2013%d%% behind straight fins; the coupled run put the pin "
+              "array %d%% behind. Both decisions came before the freeze."
+              % (worst[0], worst[1], pin_pct), "P3_Decision", size=15)
+    add_note_box(s, 6.90, 5.60, 5.88, 0.92,
+                 "h = 30 / 50 / 80 is for h-only models: with solid-fluid coupling run, no check needed.",
+                 "P3_HSource")
     set_notes(s, 3)
     return s
 
@@ -883,33 +879,37 @@ NOTES = {
     3: [
         ("[EN script]", True),
         ("We screened four topology families with a one-dimensional model, %d candidates in all. Straight fins came "
-         "out lowest. Segmented fins are within two percent. Pin arrays and lattice, the usual AM choices, are %d to "
-         "%d percent worse in the same model. So the printed part keeps straight fins. A 1D trend also shows that more "
-         "convection buys little on 316L: at eighty the estimate only drops to 1.19."
-         % (CAND["rows"], WORST[0], WORST[1]), False),
+         "out lowest; pins and lattice were %d to %d percent worse. Then we ran the pin array itself in the coupled "
+         "model, on the same 65 watts and the same inlet: %d percent worse than the straight-fin design. That is the "
+         "decision we made before the freeze: keep straight fins."
+         % (CAND["rows"], WORST[0], WORST[1], int(round((PIN["R"] / 1.606 - 1) * 100))), False),
         ("[中文要点]", True),
         ("左图：四个拓扑族各取“可打印且未淘汰”里最好的一个，同一个 1D 模型，共 %d 个候选；直翅最低，分段鳍差 %d%% 以内，"
-         "针阵列和点阵（常见的 AM 几何，点阵是课程点名的）差 %d–%d%%——这就是“保留直翅”的依据，也是对“AM 特征”一问的回答。"
-         "右图：1D 趋势，h 从 50 提到 80 只降到 1.19。口径三条：①一律说 1D，不说 CFD；②扫描里的直翅是 16–28 片、"
-         "0.8 mm、28 mm 高，不是打印的 13 片 1.0 mm 件，所以图上做了归一化，不与第 6 页的 1.606 直接比；"
-         "③右下那句话是老师 2026-12-06 的书面答复：已经做了固液共轭的，不用再查 h 三档；h 值是给“只做传热”的非耦合算例用的——被问到就按这句答，不要说“豁免”。"
-         % (CAND["rows"], SEG_GAP, WORST[0], WORST[1]), False),
+         "针阵列和点阵差 %d–%d%%。右图：真正跑过的候选——100 根 2 × 2 × 20 mm 方柱，同样的 65 W、2.2 m/s、无重力，"
+         "算出来 %.3f K/W，比直翅的 1.606 差 %d%%，所以没打印它。这就是“仿真结果改变了设计决策”的那一步，"
+         "讲的时候要把这句说出来。口径：①1D 筛选和共轭算例是两件事，别说混；②1D 里的直翅是 16–28 片、0.8 mm，"
+         "不是打印的 13 片件，图上做了归一化，不和 1.606 直接比；③右下那句话是老师 2026-12-06 的书面答复。"
+         % (CAND["rows"], SEG_GAP, WORST[0], WORST[1], PIN["R"], int(round((PIN["R"] / 1.606 - 1) * 100))), False),
         ("[工况 Conditions]", True),
         ("1D topology sweep (team data, 2026-11-27): %d rows; per family (straight / segmented / pins / lattice) "
          "screened %s, printable and not eliminated %s; bars = lowest R_hs of the latter, %s K/W, mass %s g; "
-         "one 1D series model, each at its own fan operating point. 1D h-trend 2.07 / 1.53 / 1.19 K/W at h = 30 / 50 / 80 (report L67). "
-         "Instructor’s written answer (course consultation, 2026-12-06): with heat transfer in solid and fluid coupled, no h-value check is "
+         "one 1D series model, each at its own fan operating point. Pin variant (team run, 2026-12-06): 100 pins "
+         "2 x 2 x 20 mm at 4 mm pitch on a 40 x 40 x 2 mm base, 65 W, inlet 2.2 m/s, no gravity; T_base,avg = "
+         "421.20 K, R_hs = %.4f K/W, mass 89.6 g, rho_rel 0.175. Domain 39,329 mm3 (COMSOL). "
+         "1D h-trend 2.07 / 1.53 / 1.19 K/W at h = 30 / 50 / 80 (report L67). "
+         "Instructor's written answer (course consultation, 2026-12-06): with heat transfer in solid and fluid coupled, no h-value check is "
          "needed; the listed h values are for uncoupled heat-transfer-only runs. "
-         "出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）；邮件答复 2026-12-06。" % (CAND["rows"], N_ALL, N_OK, BEST_R, BEST_M), False),
+         "出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）；邮件答复 2026-12-06。" % (CAND["rows"], N_ALL, N_OK, BEST_R, BEST_M, PIN["R"]), False),
         ("[备答 Q&A]", True),
-        ("Q: Is there an AM-specific feature?  A: Not in the printed part: it keeps straight fins. Lattice, the "
-         "course's example, and pin arrays were screened against straight fins in one 1D model and came out %d to "
-         "%d percent higher, which is why the part keeps straight fins." % (WORST[0], WORST[1]), False),
+        ("Q: Is there an AM-specific feature?  A: Not in the printed part: it keeps straight fins. The pin array was "
+         "the AM candidate we actually ran, and it came out %d percent worse; lattice and segmented fins were screened "
+         "in the 1D model and were no better either." % int(round((PIN["R"] / 1.606 - 1) * 100)), False),
         ("Q: Why does the screen read about 1.06 K/W while slide 6 reads 1.606?  A: Different geometry and model. The "
-         "screen rows are 16–28 fins of 0.8 mm, 28 mm tall, without a land ring, in a 1D model; 1.606 is the "
+         "screen rows are 16-28 fins of 0.8 mm, 28 mm tall, without a land ring, in a 1D model; 1.606 is the "
          "conjugate model on the printed 13-fin part.", False),
-        ("Q: Did simulation drive the design?  A: 1D estimates and a mass target fixed the geometry before printing; "
-         "the conjugate model then checked the frozen geometry and agreed with the 1D estimate within 5%.", False),
+        ("Q: Did simulation drive the design?  A: Yes. The 100-pin array was built and run in the coupled model before "
+         "the freeze, at 65 W and 2.2 m/s; it gave %.3f K/W against 1.606 for the straight-fin design, so it was "
+         "dropped and the straight-fin part was printed." % PIN["R"], False),
         (QA_H, False),
         ("[换页 Transition]", True),
         ("“[Speaker B] now takes you through the model behind these numbers.” (A → B)", False),
@@ -958,8 +958,8 @@ NOTES = {
          "and the step is declared.", False),
         ("Q: 4.41% or 4.42%?  A: 4.42% by (1.5757 − 1.5061) / 1.5757; the report text says 4.41% and should be harmonised.", False),
         ("Q: Would a finer mesh change the verdict?  A: Not run beyond the fine level.", False),
-        ("Q: Why did CFD not change the design?  A: 1D estimates and a mass target fixed the geometry before printing; "
-         "the conjugate model then checked the frozen geometry and agreed within 5%.", False),
+        ("Q: Did any candidate get dropped on CFD evidence?  A: Yes: the 100-pin array was run in the coupled model "
+         "before the freeze and came out 18% worse than the straight-fin design, so it was not printed.", False),
         ("[换页 Transition]", True),
         ("“So here is what the model predicts.” (B continues)", False),
     ],

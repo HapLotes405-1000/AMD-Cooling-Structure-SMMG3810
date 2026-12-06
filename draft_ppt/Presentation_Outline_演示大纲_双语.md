@@ -38,7 +38,7 @@
 | L76–78、L91 | h = 50 基线；h = 30 / 50 / 80 敏感性 | 第 3 页 | 老师 2026-12-06 书面答复：已做固液共轭的不用再查 h；h 值只用于非耦合的纯传热算例 → 第 3 页标注并进备答；1D 趋势仍在图上 |
 | L83–85 | 65 W、k = 16、25 °C；报告 R_hs 并写明工况；88 W 裕度 | 第 4、5、6 页 | 满足 |
 | L86–88 | 2.2 m/s 过 92 mm 风扇面或等效质量流量；过鳍流量比例 | 第 4 页 | 边界满足（入口为 40×40 过鳍校核）；流量比例填 team_results.csv |
-| L89–90 | 两个以上变体或一次扫描，并说明改变了哪个决定 | 第 3 页 | 满足：98 个候选的 1D 扫描 + 决策句 |
+| L89–90 | 两个以上变体或一次扫描，并说明改变了哪个决定 | 第 3 页 | 满足：98 个候选的 1D 扫描 + 100 针变体的共轭算例（1.893 vs 1.606 K/W，差 17.9%，故排除）+ 决策句；更早的 lattice 类候选不收敛，数据待作者补 |
 | L140–161 | R_eff、ρ_rel、ΔT_ref、FoM 定义并带单位 | 第 8 页 | 定义满足；数值在测试后 |
 
 ## 三、报告侧还要交付的数（填 `team_results.csv`）
@@ -88,13 +88,13 @@
 **拓扑筛选：直鳍胜出** ｜ Speaker A · 35 s ｜ 四个拓扑族放进同一个 1D 模型比较；316L 上提高对流收益很小。
 
 - **画面**：candidates.png（读原始 CSV 现算）；htrend.png（1D 趋势）；决策句；老师答复的记录条
-- **英文口播稿**：We screened four topology families with a one-dimensional model, 98 candidates in all. Straight fins came out lowest. Segmented fins are within two percent. Pin arrays and lattice, the usual AM choices, are 52 to 64 percent worse in the same model. So the printed part keeps straight fins. A 1D trend also shows that more convection buys little on 316L: at eighty the estimate only drops to 1.19.
-- **中文要点**：左图：四个拓扑族各取“可打印且未淘汰”里最好的一个，同一个 1D 模型，共 98 个候选；直翅最低，分段鳍差 2% 以内，针阵列和点阵（常见的 AM 几何，点阵是课程点名的）差 52–64%——这就是“保留直翅”的依据，也是对“AM 特征”一问的回答。右图：1D 趋势，h 从 50 提到 80 只降到 1.19。口径三条：①一律说 1D，不说 CFD；②扫描里的直翅是 16–28 片、0.8 mm、28 mm 高，不是打印的 13 片 1.0 mm 件，所以图上做了归一化，不与第 6 页的 1.606 直接比；③右下那句话是老师 2026-12-06 的书面答复：已经做了固液共轭的，不用再查 h 三档；h 值是给“只做传热”的非耦合算例用的——被问到就按这句答，不要说“豁免”。
-- **工况与出处**：1D topology sweep (team data, 2026-11-27): 98 rows; per family (straight / segmented / pins / lattice) screened 7 / 27 / 24 / 40, printable and not eliminated 6 / 27 / 24 / 10; bars = lowest R_hs of the latter, 1.064, 1.085, 1.749, 1.621 K/W, mass 162, 158, 85, 143 g; one 1D series model, each at its own fan operating point. 1D h-trend 2.07 / 1.53 / 1.19 K/W at h = 30 / 50 / 80 (report L67). Instructor’s written answer (course consultation, 2026-12-06): with heat transfer in solid and fluid coupled, no h-value check is needed; the listed h values are for uncoupled heat-transfer-only runs. 出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）；邮件答复 2026-12-06。
+- **英文口播稿**：We screened four topology families with a one-dimensional model, 98 candidates in all. Straight fins came out lowest; pins and lattice were 52 to 64 percent worse. Then we ran the pin array itself in the coupled model, on the same 65 watts and the same inlet: 18 percent worse than the straight-fin design. That is the decision we made before the freeze: keep straight fins.
+- **中文要点**：左图：四个拓扑族各取“可打印且未淘汰”里最好的一个，同一个 1D 模型，共 98 个候选；直翅最低，分段鳍差 2% 以内，针阵列和点阵差 52–64%。右图：真正跑过的候选——100 根 2 × 2 × 20 mm 方柱，同样的 65 W、2.2 m/s、无重力，算出来 1.893 K/W，比直翅的 1.606 差 18%，所以没打印它。这就是“仿真结果改变了设计决策”的那一步，讲的时候要把这句说出来。口径：①1D 筛选和共轭算例是两件事，别说混；②1D 里的直翅是 16–28 片、0.8 mm，不是打印的 13 片件，图上做了归一化，不和 1.606 直接比；③右下那句话是老师 2026-12-06 的书面答复。
+- **工况与出处**：1D topology sweep (team data, 2026-11-27): 98 rows; per family (straight / segmented / pins / lattice) screened 7 / 27 / 24 / 40, printable and not eliminated 6 / 27 / 24 / 10; bars = lowest R_hs of the latter, 1.064, 1.085, 1.749, 1.621 K/W, mass 162, 158, 85, 143 g; one 1D series model, each at its own fan operating point. Pin variant (team run, 2026-12-06): 100 pins 2 x 2 x 20 mm at 4 mm pitch on a 40 x 40 x 2 mm base, 65 W, inlet 2.2 m/s, no gravity; T_base,avg = 421.20 K, R_hs = 1.8931 K/W, mass 89.6 g, rho_rel 0.175. Domain 39,329 mm3 (COMSOL). 1D h-trend 2.07 / 1.53 / 1.19 K/W at h = 30 / 50 / 80 (report L67). Instructor's written answer (course consultation, 2026-12-06): with heat transfer in solid and fluid coupled, no h-value check is needed; the listed h values are for uncoupled heat-transfer-only runs. 出处：final_project/topology_sweep_results.csv；报告 §3.1；课程 §2.1–2.2（L89–91）；邮件答复 2026-12-06。
 - **备答**：
-  - Q: Is there an AM-specific feature?  A: Not in the printed part: it keeps straight fins. Lattice, the course's example, and pin arrays were screened against straight fins in one 1D model and came out 52 to 64 percent higher, which is why the part keeps straight fins.
-  - Q: Why does the screen read about 1.06 K/W while slide 6 reads 1.606?  A: Different geometry and model. The screen rows are 16–28 fins of 0.8 mm, 28 mm tall, without a land ring, in a 1D model; 1.606 is the conjugate model on the printed 13-fin part.
-  - Q: Did simulation drive the design?  A: 1D estimates and a mass target fixed the geometry before printing; the conjugate model then checked the frozen geometry and agreed with the 1D estimate within 5%.
+  - Q: Is there an AM-specific feature?  A: Not in the printed part: it keeps straight fins. The pin array was the AM candidate we actually ran, and it came out 18 percent worse; lattice and segmented fins were screened in the 1D model and were no better either.
+  - Q: Why does the screen read about 1.06 K/W while slide 6 reads 1.606?  A: Different geometry and model. The screen rows are 16-28 fins of 0.8 mm, 28 mm tall, without a land ring, in a 1D model; 1.606 is the conjugate model on the printed 13-fin part.
+  - Q: Did simulation drive the design?  A: Yes. The 100-pin array was built and run in the coupled model before the freeze, at 65 W and 2.2 m/s; it gave 1.893 K/W against 1.606 for the straight-fin design, so it was dropped and the straight-fin part was printed.
   - Q: Where is the h = 30 / 50 / 80 check?  A: Not needed for us: the instructor answered in writing on 2026-12-06 that a model coupling heat transfer in solid and fluid needs no h-value check; those values are for uncoupled, heat-transfer-only runs. The 1D trend, 2.07 / 1.53 / 1.19 K/W, is still shown on the slide as a 1D estimate.
 - **换页**：“[Speaker B] now takes you through the model behind these numbers.” (A → B)
 
@@ -125,7 +125,7 @@
   - Q: Is the mesh independent?  A: Not by the 2% criterion: the last step is still 4.42%. The fine level is adopted and the step is declared.
   - Q: 4.41% or 4.42%?  A: 4.42% by (1.5757 − 1.5061) / 1.5757; the report text says 4.41% and should be harmonised.
   - Q: Would a finer mesh change the verdict?  A: Not run beyond the fine level.
-  - Q: Why did CFD not change the design?  A: 1D estimates and a mass target fixed the geometry before printing; the conjugate model then checked the frozen geometry and agreed within 5%.
+  - Q: Did any candidate get dropped on CFD evidence?  A: Yes: the 100-pin array was run in the coupled model before the freeze and came out 18% worse than the straight-fin design, so it was not printed.
 - **换页**：“So here is what the model predicts.” (B continues)
 
 ### 第 6 页 · Predicted 129.4 °C at 65 W; 1.606 K/W for the sink

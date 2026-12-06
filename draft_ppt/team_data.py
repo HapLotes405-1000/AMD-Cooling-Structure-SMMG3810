@@ -17,6 +17,19 @@ SWEEP = os.path.join(BASE, "data", "topology_sweep_results.csv")
 SOLID_KEYS = ("R_solid_h30", "R_solid_h50", "R_solid_h80")
 FAMILIES = [("A", "Straight fins"), ("C", "Segmented fins"), ("B", "Pin array"), ("D", "Lattice")]
 
+# The 100-pin array that was actually run in the coupled model before the freeze.
+# Source: team run, 65 W, inlet 2.2 m/s, no gravity; T_base,avg = 421.20 K.
+PIN100 = {"label": "100-pin array",
+          "T_base": 421.20,      # K, from the team run
+          "T_in": 298.15,        # K
+          "P": 65.0,             # W
+          "pins": 100, "pin": (2.0, 2.0, 20.0),
+          "volume_mm3": 11200.0,  # 100 x 2 x 2 x 20 pins + 40 x 40 x 2 base
+          "stl": os.path.join(BASE, "assets", "variants", "pin100_lower.stl")}
+PIN100["R"] = (PIN100["T_base"] - PIN100["T_in"]) / PIN100["P"]
+PIN100["mass_g"] = PIN100["volume_mm3"] * 8.0e-3
+PIN100["rho_rel"] = PIN100["mass_g"] / 512.0   # course definition: m / 512 g
+
 
 def load_results():
     """key -> value, blank values stay ''."""
